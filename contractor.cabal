@@ -1,0 +1,21 @@
+cabal-version:   3.12
+name:            contractor
+version:         0.1.0.0
+license:         NONE
+author:          BlandLogic
+maintainer:      128928536+BendyLand@users.noreply.github.com
+build-type:      Simple
+extra-doc-files: CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+executable contractor
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base >=4.14 && <5,
+                      containers >=0.6
+    hs-source-dirs:   app
+    default-language: Haskell2010
+
+

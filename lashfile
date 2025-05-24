@@ -1,0 +1,7 @@
+run:
+	echo "Building..."
+	cabal build
+	echo ""
+	echo "Running..."
+	cabal run
+
