@@ -1,0 +1,10 @@
+run:
+	cabal clean
+	cabal run
+
+clean:
+	cabal clean
+
+build:
+	cabal build
+
