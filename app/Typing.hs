@@ -25,4 +25,3 @@ data TypeRegistry = TypeRegistry
 
 type AppM = ReaderT (IORef TypeRegistry) IO
 
-
