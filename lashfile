@@ -1,12 +1,14 @@
-run:
-	cabal clean
-	cabal run
-
 clean:
+	echo "Cleaning..."
 	cabal clean
+	rm ctest lib/libcontractor.so
+	echo "Done!"
 
 build:
+	echo "Building..."
 	cabal build
+	mv dist-newstyle/build/x86_64-linux/ghc-9.6.7/contractor-0.1.0.0/f/contractor/build/contractor/libcontractor.so lib
+	echo "Done!"
 
 test:
 	gcc test.c \
