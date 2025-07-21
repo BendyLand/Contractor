@@ -1,4 +1,4 @@
-cabal-version:   3.12
+cabal-version:   3.8
 name:            contractor
 version:         0.1.0.0
 license:         NONE
@@ -8,14 +8,14 @@ build-type:      Simple
 extra-doc-files: CHANGELOG.md
 
 common warnings
-    ghc-options: -Wall
 
-executable contractor
+foreign-library contractor
     import:           warnings
-    main-is:          Main.hs
+    type:             native-shared
     build-depends:    base >=4.14 && <5,
                       containers >=0.6,
                       mtl >= 2.3
     hs-source-dirs:   app
+    ghc-options: -Wall
     default-language: Haskell2010
     other-modules:    Contracts, Variants, Typing
