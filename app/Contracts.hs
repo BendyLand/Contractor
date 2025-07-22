@@ -62,7 +62,9 @@ run_type_check cfn ctn cvn = do
   ref <- newIORef $ TypeRegistry M.empty M.empty M.empty
   success <- runReaderT (setupRegistry fn tn vn) ref
   if not success
-    then return 1  
+    then do
+      putStrLn $ "[DEBUG] Registry setup failed for:\nFunction: " ++ fn ++ "\nType: " ++ tn ++ "\nVariant: " ++ vn ++ "\n"
+      return 1  
     else runReaderT (callRestrictedFunction fn tn vn) ref
 
 foreign export ccall run_type_check
