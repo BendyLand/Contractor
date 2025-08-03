@@ -2,6 +2,7 @@ clean:
 	echo "Cleaning..."
 	cabal clean
 	rm ctest lib/libcontractor.so
+	rm gen.hi gen.o gen
 	echo "Done!"
 
 build:
@@ -24,3 +25,7 @@ test:
 	else
 		echo "There was a problem compiling the project"
 	fi
+
+gen:
+	ghc -package split tools/gen.hs && mv tools/gen . && rm tools/gen.hi tools/gen.o
+

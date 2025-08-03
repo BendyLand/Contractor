@@ -1,0 +1,12 @@
+cradle:
+  multi:
+    - path: "./tools"
+      config:
+        cradle:
+          direct:
+            arguments: ["-package", "base"]
+    - path: "./"
+      config:
+        cradle:
+          cabal: {}
+
