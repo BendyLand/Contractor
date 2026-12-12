@@ -1,31 +1,21 @@
-clean:
-	echo "Cleaning..."
-	cabal clean
-	rm ctest lib/libcontractor.so
-	rm gen.hi gen.o gen
-	echo "Done!"
-
 build:
-	echo "Building..."
-	cabal build
-	mv dist-newstyle/build/x86_64-linux/ghc-9.6.7/contractor-0.1.0.0/f/contractor/build/contractor/libcontractor.so lib
-	echo "Done!"
+	echo "Building contractor CLI..."
+	mkdir -p .contractor/cli-build
+	ghc -no-user-package-db -package-env - -Wall -O2 -isrc -iapp -odir .contractor/cli-build -hidir .contractor/cli-build app/Main.hs -o contractor
+	echo "Built ./contractor"
 
 test:
-	gcc test.c \
-		-I$(ghc --print-libdir)/include \
-		-I/usr/lib/ghc/lib/x86_64-linux-ghc-9.4.7/rts-1.0.2/include \
-		-Llib \
-		-lcontractor \
-		-lHSrts-1.0.2-ghc9.6.7 \
-		-Wl,-rpath,./lib \
-		-o ctest 
-	if [[ -f ./ctest ]]; then
-		./ctest
-	else
-		echo "There was a problem compiling the project"
-	fi
+	echo "=== Mode A: Compiler wrapper (./contractor cc) ==="
+	./contractor cc examples/DriverContracts.hs examples/app.c examples/driver.c -o examples/app_checked
+	./examples/app_checked
+	echo ""
+	echo "=== Mode B: LD_PRELOAD on unmodified gcc binary (./contractor run) ==="
+	gcc -shared -fPIC examples/driver.c -o examples/libdriver.so
+	gcc examples/app.c -Lexamples -ldriver -Wl,-rpath,./examples -o examples/app_plain
+	./contractor run examples/DriverContracts.hs -- ./examples/app_plain
 
-gen:
-	ghc -package split tools/gen.hs && mv tools/gen . && rm tools/gen.hi tools/gen.o
-
+clean:
+	echo "Cleaning..."
+	rm -rf .contractor contractor dist-newstyle lib
+	rm -f examples/app_checked examples/app_plain examples/libdriver.so
+	echo "Done!"

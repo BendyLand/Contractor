@@ -1,5 +1,10 @@
 .old/*
+.contractor/
+contractor
+dist-newstyle/
+lib/
+examples/app_checked
+examples/app_plain
+examples/libdriver.so
 summary.txt
 output*
-dist-newstyle/*
-lib/*

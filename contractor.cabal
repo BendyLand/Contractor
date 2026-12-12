@@ -1,24 +1,25 @@
 cabal-version:   3.8
 name:            contractor
-version:         0.1.0.0
+version:         0.2.0.0
 license:         NONE
 author:          BlandLogic
 maintainer:      128928536+BendyLand@users.noreply.github.com
 build-type:      Simple
 extra-doc-files: CHANGELOG.md
 
-common warnings
-
-foreign-library contractor
-    import:           warnings
-    type:             native-shared
+executable contractor
+    main-is:          Main.hs
+    other-modules:    Contractor.Types
+                      Contractor.CParser
+                      Contractor.Codegen
+                      Contractor.Toolchain
     build-depends:    base >=4.14 && <5,
+                      bytestring >=0.11,
                       containers >=0.6,
-                      mtl >= 2.3,
-                      process >= 1.6.19.0,
-                      aeson >= 2.2.3.0,
-                      bytestring >= 0.12.2.0,
-    hs-source-dirs:   app
-    ghc-options: -Wall
+                      directory >=1.3,
+                      filepath >=1.4,
+                      process >=1.6,
+                      stm >=2.5
+    hs-source-dirs:   app, src
+    ghc-options:      -Wall -O2
     default-language: Haskell2010
-    other-modules:    Contracts, Variants, Typing

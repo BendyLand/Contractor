@@ -1,12 +1,12 @@
 cradle:
   multi:
-    - path: "./tools"
+    - path: "./examples"
       config:
         cradle:
           direct:
-            arguments: ["-package", "base"]
+            arguments: ["-iexamples"]
     - path: "./"
       config:
         cradle:
-          cabal: {}
-
+          direct:
+            arguments: ["-isrc", "-iapp"]
