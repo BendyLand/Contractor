@@ -5,7 +5,8 @@ license:         NONE
 author:          BlandLogic
 maintainer:      128928536+BendyLand@users.noreply.github.com
 build-type:      Simple
-extra-doc-files: CHANGELOG.md
+extra-doc-files: README.md
+                 CHANGELOG.md
 
 executable contractor
     main-is:          Main.hs
